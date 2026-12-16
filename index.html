@@ -1758,7 +1758,12 @@ function doPost(e) {
       updateSyncStatusUI();
       updateHomeRecentCard();
       navigateTo('beranda');
-    };
+   const defaultGasUrl = "https://script.google.com/macros/s/AKfycbzNNd8lY_1M6MLlLZebhOrveINcwujC9vvBZd--_QT32UDiA_wzp3xBQ0PfMYH4vqqU/exec";
+  if (defaultGasUrl && !defaultGasUrl.includes("TEMPEL_URL_EXEC_KAMU_DI_SINI") && !localStorage.getItem(STORAGE_KEY_GAS_URL)) {
+    localStorage.setItem(STORAGE_KEY_GAS_URL, defaultGasUrl);
+    const gasInputEl = document.getElementById('gas-url-input');
+    if (gasInputEl) gasInputEl.value = defaultGasUrl;
+  } };
   </script>
 </body>
 </html>
